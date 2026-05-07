@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/wEkbQXayTyXmldaUTax31TMlf7JqEdPl/e100e5b6-c9cc-4d17-9e88-d6c67aba670f/files/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AliExpress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:   #e0291a;      /* vermelho — usado com conta-gotas */
+      --bg:       #f2f2f2;
+      --surface:  #ffffff;
+      --border:   #e8e8e8;
+      --text-1:   #111111;
+      --text-2:   #555555;
+      --text-3:   #999999;
+      --radius:   8px;
+      --sh:       0 1px 4px rgba(0,0,0,.06);
+      --sh-md:    0 4px 16px rgba(0,0,0,.09);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: #1a1a1a;
+      padding: 5px 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 24px;
+    }
+    .topbar a {
+      color: #888;
+      text-decoration: none;
+      font-size: 11.5px;
+      transition: color .15s;
+    }
+    .topbar a:hover { color: #ddd; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+
+    .logo {
+      font-family: 'Righteous', sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo em {
+      font-style: normal;
+      color: #f5a800;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 620px;
+      display: flex;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .search-bar:focus-within { border-color: #bbb; }
+    .search-bar select {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: #f8f8f8;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--text-2);
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+      color: var(--text-1);
+      background: #fff;
+    }
+    .search-bar button {
+      border: none;
+      background: var(--accent);
+      padding: 0 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .15s;
+    }
+    .search-bar button:hover { opacity: .88; }
+    .search-bar button svg {
+      width: 17px; height: 17px;
+      stroke: #fff; fill: none;
+      stroke-width: 2.2; stroke-linecap: round;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+    .h-btn {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--text-2); text-decoration: none;
+      font-size: 13px; transition: color .15s;
+    }
+    .h-btn:hover { color: var(--text-1); }
+    .h-btn svg {
+      width: 19px; height: 19px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .h-cart {
+      display: flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 7px 14px; color: var(--text-1);
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      transition: border-color .15s, background .15s;
+    }
+    .h-cart:hover { border-color: #bbb; background: #fafafa; }
+    .h-cart svg {
+      width: 17px; height: 17px; stroke: currentColor;
+      fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .cart-n {
+      background: var(--accent); color: #fff;
+      font-size: 10.5px; font-weight: 700;
+      border-radius: 20px; padding: 1px 6px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      overflow-x: auto;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      text-decoration: none; color: var(--text-2);
+      font-size: 13px; font-weight: 500;
+      padding: 11px 15px; white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    nav a:hover { color: var(--text-1); border-bottom-color: #ddd; }
+    nav a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+    /* ─── LAYOUT ─── */
+    .wrap {
+      max-width: 1380px;
+      margin: 18px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 14px;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: fit-content;
+    }
+    .sidebar-hd {
+      padding: 12px 16px;
+      font-size: 12.5px; font-weight: 600;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar ul { list-style: none; }
+    .sidebar ul li a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 16px; font-size: 13px; color: var(--text-1);
+      text-decoration: none; border-bottom: 1px solid #f5f5f5;
+      transition: background .12s, color .12s;
+    }
+    .sidebar ul li a:hover { background: #fafafa; color: var(--accent); }
+    .sidebar ul li a span { color: #ccc; font-size: 12px; }
+
+    /* ─── CONTENT ─── */
+    .content { display: flex; flex-direction: column; gap: 14px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 185px 185px;
+      gap: 8px;
+    }
+    .h-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity .18s;
+    }
+    .h-card:hover { opacity: .93; }
+
+    /* paleta neutra: grafite escuro principal, cinzas intermediários */
+    .h-card-main { grid-column: 1/3; grid-row: 1/3; background: linear-gradient(140deg, #5c1510 0%, #8b2318 100%); }
+    .h-card-2    { background: linear-gradient(140deg, #0f2744 0%, #1a3d6b 100%); }
+    .h-card-3    { background: linear-gradient(140deg, #0f2e1a 0%, #1a4a28 100%); }
+    .h-card-4    { background: linear-gradient(140deg, #1e1035 0%, #32195a 100%); }
+    .h-card-5    { background: linear-gradient(140deg, #3a1e08 0%, #5e3210 100%); }
+
+    .h-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.7);
+      font-size: 10px; font-weight: 600;
+      padding: 3px 9px; border-radius: 4px;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+
+    /* ícone decorativo grande — apenas contorno, muito opaco */
+    .h-art {
+      position: absolute; right: 16px; top: 50%;
+      transform: translateY(-50%); opacity: .07; pointer-events: none;
+    }
+    .h-art svg { stroke: #fff; fill: none; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .h-text { position: relative; z-index: 1; }
+    .h-text h2 {
+      color: #fff; font-size: 22px; font-weight: 700;
+      line-height: 1.25;
+    }
+    .h-card-main .h-text h2 { font-size: 34px; }
+    .h-card-4 .h-text h2,
+    .h-card-5 .h-text h2 { font-size: 16px; line-height: 1.4; }
+    .h-card-4, .h-card-5 { align-items: flex-start; padding-top: 44px; }
+    .h-text p { color: rgba(255,255,255,.55); font-size: 12.5px; margin-top: 5px; }
+    .h-cta {
+      display: inline-block; margin-top: 14px;
+      background: #fff; color: var(--text-1);
+      border-radius: 6px; padding: 8px 18px;
+      font-size: 13px; font-weight: 600;
+    }
+
+    /* ─── TRUST ─── */
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 8px;
+    }
+    .t-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 11px;
+    }
+    .t-icon {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      background: #f5f5f5;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t-icon svg { width: 18px; height: 18px; stroke: var(--text-2); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .t-item h4 { font-size: 12.5px; font-weight: 600; color: var(--text-1); }
+    .t-item p  { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
+
+    /* ─── SECTION ─── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .section-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 15px; font-weight: 700; color: var(--text-1);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::before {
+      content: ''; display: inline-block;
+      width: 3px; height: 16px;
+      background: var(--accent); border-radius: 3px;
+    }
+    .section-more {
+      font-size: 12.5px; color: var(--text-3);
+      text-decoration: none; transition: color .15s;
+    }
+    .section-more:hover { color: var(--text-1); }
+
+    /* ─── FLASH BAR ─── */
+    .flash-bar {
+      background: #2c2c2c;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .flash-title {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 15px; font-weight: 700;
+    }
+    .flash-title svg { width: 16px; height: 16px; stroke: #f0c040; fill: #f0c040; }
+    .countdown { display: flex; align-items: center; gap: 5px; color: #aaa; font-size: 12px; }
+    .cd-box {
+      background: #333; color: #fff;
+      font-size: 15px; font-weight: 700;
+      padding: 4px 8px; border-radius: 5px;
+      min-width: 32px; text-align: center;
+    }
+    .flash-more { color: #777; font-size: 12.5px; text-decoration: none; transition: color .15s; }
+    .flash-more:hover { color: #bbb; }
+
+    /* ─── PRODUCT GRID ─── */
+    .pgrid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+
+    .pcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden; cursor: pointer;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+    }
+    .pcard:hover { box-shadow: var(--sh-md); transform: translateY(-2px); border-color: #d8d8d8; }
+
+    .pimg {
+      width: 100%; aspect-ratio: 1;
+      background: #f7f7f7;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .pimg img { width:100%; height:100%; object-fit:cover; transition: transform .3s; }
+    .pcard:hover .pimg img { transform: scale(1.04); }
+    .pimg svg { width: 44px; height: 44px; stroke: #d0d0d0; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pbadge {
+      position: absolute; top: 7px; left: 7px;
+      background: var(--accent); color: #fff;
+      font-size: 9.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 3px;
+    }
+    .pbadge.dim { background: #555; }
+
+    .pwish {
+      position: absolute; top: 7px; right: 7px;
+      width: 24px; height: 24px; background: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1); opacity: 0; transition: opacity .15s;
+    }
+    .pcard:hover .pwish { opacity: 1; }
+    .pwish svg { width: 12px; height: 12px; stroke: #999; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pinfo { padding: 10px 12px 13px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .pname {
+      font-size: 12.5px; color: var(--text-1); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pstars { font-size: 11px; color: #e0a020; display: flex; align-items: center; gap: 3px; }
+    .pstars span { color: var(--text-3); }
+    .pprice { display: flex; align-items: baseline; gap: 5px; margin-top: auto; padding-top: 3px; }
+    .pnow { font-size: 15px; font-weight: 700; color: var(--accent); }
+    .pwas { font-size: 11.5px; color: #bbb; text-decoration: line-through; }
+    .pship {
+      font-size: 11px; color: #4a9a6a; font-weight: 500;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .pship svg { width: 11px; height: 11px; stroke: #4a9a6a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── CATEGORIES ─── */
+    .catgrid { display: grid; grid-template-columns: repeat(8,1fr); gap: 8px; }
+    .cattile {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 15px 6px 12px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: #fafafa;
+      text-decoration: none; color: var(--text-2);
+      font-size: 11.5px; font-weight: 500;
+      text-align: center; line-height: 1.3;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .cattile:hover { background: var(--surface); border-color: #c8c8c8; color: var(--text-1); }
+    .cattile:hover .cicon svg { stroke: var(--accent); }
+    .cicon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #eee;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s;
+    }
+    .cattile:hover .cicon { background: #f5eded; }
+    .cicon svg {
+      width: 20px; height: 20px; stroke: #777; fill: none;
+      stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke .15s;
+    }
+
+    /* ─── PROMO STRIP ─── */
+    .promo-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .promo-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; cursor: pointer;
+      transition: background .15s, box-shadow .15s;
+    }
+    .promo-card:hover { background: #fafafa; box-shadow: var(--sh); }
+    .promo-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: #f2f2f2;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .promo-icon svg { width: 22px; height: 22px; stroke: #555; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .promo-text h3 { font-size: 13.5px; font-weight: 600; color: var(--text-1); }
+    .promo-text p  { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+    .promo-text .pm { font-size: 12px; font-weight: 600; color: var(--accent); display: inline-block; margin-top: 7px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1a1a1a; color: #666;
+      padding: 36px 40px 18px; margin-top: 28px;
+    }
+    .fg { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1380px; margin: 0 auto 24px; }
+    .fc h4 { color: #aaa; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .4px; }
+    .fc ul { list-style: none; }
+    .fc ul li { margin-bottom: 8px; }
+    .fc ul li a { color: #555; text-decoration: none; font-size: 12.5px; transition: color .15s; }
+    .fc ul li a:hover { color: #999; }
+    .fb {
+      border-top: 1px solid #2a2a2a; padding-top: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1380px; margin: 0 auto; font-size: 12px;
+    }
+    .flogo { font-family: 'Righteous', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -.5px; }
+    .flogo .ali { color: #e0291a; }
+    .flogo span { color: #f0c040; }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="#">Português (BR)</a>
+  <a href="#">R$ BRL</a>
+  <a href="#">Enviar para Brasil</a>
+  <a href="#">Baixe o App</a>
+  <a href="#">Ajuda</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Ali<em>Express</em></a>
+
+  <div class="search-bar">
+    <select>
+      <option>Todas</option>
+      <option>Eletrônicos</option>
+      <option>Moda</option>
+      <option>Casa</option>
+      <option>Beleza</option>
+    </select>
+    <input type="text" placeholder="Buscar produtos, marcas e mais…" />
+    <button>
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+
+  <div class="header-actions">
+    <a href="#" class="h-btn">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Entrar
+    </a>
+    <a href="#" class="h-btn">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Desejos
+    </a>
+    <a href="#" class="h-cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Carrinho
+      <span class="cart-n">3</span>
+    </a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="active">Início</a>
+  <a href="#">Flash Deals</a>
+  <a href="#">Eletrônicos</a>
+  <a href="#">Moda</a>
+  <a href="#">Casa &amp; Jardim</a>
+  <a href="#">Beleza</a>
+  <a href="#">Games</a>
+  <a href="#">Automotivo</a>
+  <a href="#">Brinquedos</a>
+  <a href="#">Relógios</a>
+  <a href="#">Saúde</a>
+  <a href="#">Pets</a>
+  <a href="#">Super Sale</a>
+</nav>
+
+<!-- WRAP -->
+<div class="wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-hd">Categorias</div>
+    <ul>
+      <li><a href="#">Eletrônicos <span>›</span></a></li>
+      <li><a href="#">Moda Feminina <span>›</span></a></li>
+      <li><a href="#">Moda Masculina <span>›</span></a></li>
+      <li><a href="#">Casa &amp; Jardim <span>›</span></a></li>
+      <li><a href="#">Computadores <span>›</span></a></li>
+      <li><a href="#">Beleza &amp; Saúde <span>›</span></a></li>
+      <li><a href="#">Games &amp; Hobbies <span>›</span></a></li>
+      <li><a href="#">Automotivo <span>›</span></a></li>
+      <li><a href="#">Brinquedos <span>›</span></a></li>
+      <li><a href="#">Relógios &amp; Joias <span>›</span></a></li>
+      <li><a href="#">Pets <span>›</span></a></li>
+      <li><a href="#">Esportes <span>›</span></a></li>
+      <li><a href="#">Malas &amp; Bolsas <span>›</span></a></li>
+      <li><a href="#">Ferramentas <span>›</span></a></li>
+      <li><a href="#">Livros &amp; Arte <span>›</span></a></li>
+      <li><a href="#">Alimentos <span>›</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <a href="#" class="h-card h-card-main">
+        <span class="h-tag">Super Sale</span>
+        <div class="h-art"><svg width="200" height="200" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="h-text">
+          <h2>Até 80% OFF<br>em Eletrônicos</h2>
+          <p>Ofertas exclusivas por tempo limitado</p>
+          <span class="h-cta">Ver ofertas →</span>
+        </div>
+      </a>
+      <a href="#" class="h-card h-card-2">
+        <span class="h-tag">Tech</span>
+        <div class="h-art"><svg width="110" height="110" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div class="h-text"><h2>Smartphones<br>a partir de<br>R$ 199</h2></div>
+      </a>
+      <a href="#" class="h-card h-card-3">
+        <span class="h-tag">Casa</span>
+        <div class="h-art"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+        <div class="h-text"><h2>Home Decor<br>–60% OFF</h2></div>
+      </a>
+      <a href="#" class="h-card h-card-4">
+        <span class="h-tag">Moda</span>
+        <div class="h-art"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="h-text"><h2>Moda<br>Feminina<br>–70% OFF</h2></div>
+      </a>
+      <a href="#" class="h-card h-card-5">
+        <span class="h-tag">Games</span>
+        <div class="h-art"><svg width="110" height="110" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+        <div class="h-text"><h2>Acessórios<br>Gamer<br>–55% OFF</h2></div>
+      </a>
+    </div>
+
+    <!-- TRUST -->
+    <div class="trust">
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div><h4>Frete Grátis</h4><p>Em milhões de itens</p></div>
+      </div>
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h4>Compra Protegida</h4><p>Reembolso garantido</p></div>
+      </div>
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg></div>
+        <div><h4>Devolução Fácil</h4><p>Sem complicação</p></div>
+      </div>
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><h4>12x Sem Juros</h4><p>No cartão de crédito</p></div>
+      </div>
+    </div>
+
+    <!-- FLASH DEALS -->
+    <div class="section" style="padding:0; overflow:hidden;">
+      <div class="flash-bar">
+        <div class="flash-title">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Flash Deals
+        </div>
+        <div class="countdown">
+          Termina em &nbsp;
+          <div class="cd-box" id="h">03</div>
+          <span>:</span>
+          <div class="cd-box" id="m">47</div>
+          <span>:</span>
+          <div class="cd-box" id="s">22</div>
+        </div>
+        <a href="#" class="flash-more">Ver todos →</a>
+      </div>
+      <div style="padding:14px 16px 16px;">
+        <div class="pgrid">
+
+          <a href="#" class="pcard">
+            <div class="pimg">
+              <img src="https://ae01.alicdn.com/kf/S09094d1d103646e48ec3c08072e27dc93.jpg" alt="" onerror="this.style.display='none'">
+              <span class="pbadge">−65%</span>
+              <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="pinfo">
+              <div class="pname">Fone Bluetooth 5.3 TWS com Cancelamento de Ruído</div>
+              <div class="pstars">★★★★★ <span>(4.2k)</span></div>
+              <div class="pprice"><span class="pnow">R$ 49,90</span><span class="pwas">R$ 143,00</span></div>
+              <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+            </div>
+          </a>
+
+          <a href="#" class="pcard">
+            <div class="pimg">
+              <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa0202ec8a96a4085962acfc27e9ffd04F/1080x1080.jpg" alt="" onerror="this.style.display='none'">
+              <span class="pbadge">−72%</span>
+              <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="pinfo">
+              <div class="pname">Smartwatch Ultra AMOLED 2.0" GPS Integrado</div>
+              <div class="pstars">★★★★☆ <span>(8.7k)</span></div>
+              <div class="pprice"><span class="pnow">R$ 89,99</span><span class="pwas">R$ 320,00</span></div>
+              <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+            </div>
+          </a>
+
+          <a href="#" class="pcard">
+            <div class="pimg">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><polyline points="8,20 12,16 16,20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+              <span class="pbadge">−58%</span>
+              <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="pinfo">
+              <div class="pname">Notebook Ultrafino 14" i5 16GB 512GB SSD Win 11</div>
+              <div class="pstars">★★★★★ <span>(2.1k)</span></div>
+              <div class="pprice"><span class="pnow">R$ 1.299,00</span><span class="pwas">R$ 3.099,00</span></div>
+              <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+            </div>
+          </a>
+
+          <a href="#" class="pcard">
+            <div class="pimg">
+              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span class="pbadge">−44%</span>
+              <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="pinfo">
+              <div class="pname">Câmera de Ação 4K 60fps Estabilização Eletrônica</div>
+              <div class="pstars">★★★★☆ <span>(5.5k)</span></div>
+              <div class="pprice"><span class="pnow">R$ 179,90</span><span class="pwas">R$ 321,00</span></div>
+              <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+            </div>
+          </a>
+
+          <a href="#" class="pcard">
+            <div class="pimg">
+              <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span class="pbadge">−61%</span>
+              <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            </div>
+            <div class="pinfo">
+              <div class="pname">Controle Gamepad Sem Fio PC &amp; Mobile Android iOS</div>
+              <div class="pstars">★★★★★ <span>(12k)</span></div>
+              <div class="pprice"><span class="pnow">R$ 62,76</span><span class="pwas">R$ 160,00</span></div>
+              <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section">
+      <div class="section-hd">
+        <div class="section-title">Compre por Categoria</div>
+        <a href="#" class="section-more">Ver todas →</a>
+      </div>
+      <div class="catgrid">
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2"/></svg></div>
+          <span>Celulares</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><polyline points="8,21 12,17 16,21"/></svg></div>
+          <span>Computadores</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <span>Moda</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <span>Casa</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <span>Beleza</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+          <span>Games</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+          <span>Relógios</span>
+        </a>
+        <a href="#" class="cattile">
+          <div class="cicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <span>Ofertas</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- PROMO STRIP -->
+    <div class="promo-strip">
+      <a href="#" class="promo-card">
+        <div class="promo-icon"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+        <div class="promo-text">
+          <h3>Cupons Exclusivos</h3>
+          <p>Economize até R$ 200</p>
+          <span class="pm">Pegar cupom →</span>
+        </div>
+      </a>
+      <a href="#" class="promo-card">
+        <div class="promo-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="promo-text">
+          <h3>AliExpress Choice</h3>
+          <p>Entrega rápida de 7–15 dias</p>
+          <span class="pm">Explorar →</span>
+        </div>
+      </a>
+      <a href="#" class="promo-card">
+        <div class="promo-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="promo-text">
+          <h3>Top Vendedores</h3>
+          <p>Melhor avaliados pelos clientes</p>
+          <span class="pm">Ver ranking →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- TOP SALES -->
+    <div class="section">
+      <div class="section-hd">
+        <div class="section-title">Top Vendas</div>
+        <a href="#" class="section-more">Ver mais →</a>
+      </div>
+      <div class="pgrid">
+
+        <a href="#" class="pcard">
+          <div class="pimg">
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            <span class="pbadge dim">Top</span>
+            <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          </div>
+          <div class="pinfo">
+            <div class="pname">Tênis Esportivo Running Antiderrapante Leve</div>
+            <div class="pstars">★★★★★ <span>(23k)</span></div>
+            <div class="pprice"><span class="pnow">R$ 110,29</span><span class="pwas">R$ 199,00</span></div>
+            <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pimg">
+            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="pbadge dim">Top</span>
+            <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          </div>
+          <div class="pinfo">
+            <div class="pname">Bolsa Feminina Couro Sintético Alça Transversal</div>
+            <div class="pstars">★★★★☆ <span>(9.3k)</span></div>
+            <div class="pprice"><span class="pnow">R$ 62,76</span><span class="pwas">R$ 189,00</span></div>
+            <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pimg">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="pbadge dim">Novo</span>
+            <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          </div>
+          <div class="pinfo">
+            <div class="pname">Kit Skincare Vitamina C Anti-Envelhecimento 5 itens</div>
+            <div class="pstars">★★★★★ <span>(6.8k)</span></div>
+            <div class="pprice"><span class="pnow">R$ 183,82</span><span class="pwas">R$ 310,00</span></div>
+            <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pimg">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            <span class="pbadge dim">Top</span>
+            <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          </div>
+          <div class="pinfo">
+            <div class="pname">Smartwatch Fitness Band 7 Monitor Cardíaco SpO2</div>
+            <div class="pstars">★★★★★ <span>(14k)</span></div>
+            <div class="pprice"><span class="pnow">R$ 199,46</span><span class="pwas">R$ 399,00</span></div>
+            <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pimg">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            <span class="pbadge dim">Novo</span>
+            <span class="pwish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          </div>
+          <div class="pinfo">
+            <div class="pname">Tapete Antiderrapante Absorção Rápida 60×40cm</div>
+            <div class="pstars">★★★★☆ <span>(3.2k)</span></div>
+            <div class="pprice"><span class="pnow">R$ 34,90</span><span class="pwas">R$ 79,00</span></div>
+            <div class="pship"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Frete Grátis</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div class="fc">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">Central de Ajuda</a></li>
+        <li><a href="#">Rastrear Pedido</a></li>
+        <li><a href="#">Disputas &amp; Relatórios</a></li>
+        <li><a href="#">Devoluções</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>AliExpress</h4>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Carreiras</a></li>
+        <li><a href="#">Imprensa</a></li>
+        <li><a href="#">Parceiros</a></li>
+        <li><a href="#">Afiliados</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Legal &amp; Segurança</h4>
+      <ul>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Pagamentos Aceitos</a></li>
+        <li><a href="#">Proteção ao Comprador</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Venda Conosco</h4>
+      <ul>
+        <li><a href="#">Vender no AliExpress</a></li>
+        <li><a href="#">Portal do Vendedor</a></li>
+        <li><a href="#">Logística</a></li>
+        <li><a href="#">Para Empresas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <span class="flogo"><span class="ali">Ali</span><span>Express</span></span>
+    <span>© 2024 AliExpress. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<script>
+  let total = 3*3600 + 47*60 + 22;
+  setInterval(() => {
+    if (total <= 0) return; total--;
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('h').textContent = pad(Math.floor(total/3600));
+    document.getElementById('m').textContent = pad(Math.floor((total%3600)/60));
+    document.getElementById('s').textContent = pad(total%60);
+  }, 1000);
+</script>
+</body>
+</html>
